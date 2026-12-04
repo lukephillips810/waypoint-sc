@@ -62,7 +62,6 @@ The local adapter binds explicit tool checkpoints and exact pack versions. It va
 
 Text-pack publication and automatic workflow execution have distinct eligibility paths. Execution eligibility must bind the exact pack, implementation, validator and evidence checker. A pack-authored capability reference is a proposal, not executable authority.
 
-
 ## Compact workflow reference
 
 ```mermaid

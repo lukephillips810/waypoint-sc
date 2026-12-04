@@ -22,4 +22,4 @@ Maker prose must not occupy a privileged system or developer instruction positio
 
 ## Integration coverage
 
-The adapter targets configured checkpoints rather than universal host coverage. Its reliability cases include cancellation, malformed envelopes, concurrent state changes and tenant boundaries. Local receipts record observed events; server-attested outcomes require a separate trust path. I evaluate routing against an equal-access baseline before treating retrieval quality as evidence of session-level improvement.
+The adapter targets configured checkpoints rather than universal host coverage. Its reliability cases include cancellation, malformed envelopes, concurrent state changes and tenant boundaries. Local receipts record observed events; server-attested outcomes require a separate trust path. Routing evaluation uses an equal-access baseline before treating retrieval quality as evidence of session-level improvement.

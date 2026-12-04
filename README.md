@@ -1,6 +1,6 @@
 # Waypoint | Capability routing for coding agents
 
-I built Waypoint around a practical problem: a capable coding agent can still lack the right tool, private context or verification method at the moment it needs one. Waypoint identifies a supported capability gap and delivers a small, versioned intervention at the relevant point in the agent's workflow.
+Waypoint is a capability-routing layer for coding agents. It addresses a practical problem: a capable coding agent can still lack the right tool, private context or verification method at the moment it needs one. Waypoint identifies a supported capability gap and delivers a small, versioned intervention at the relevant point in the agent's workflow.
 
 [Portfolio](https://lukekphillips.com) · [Architecture](docs/architecture.md) · [Trust and evaluation](docs/engineering.md)
 
@@ -30,4 +30,4 @@ Waypoint separates capability discovery from execution authority. A router turns
 
 Waypoint implements versioned Mission Packs, routing and trace infrastructure, lifecycle compilation and configured host checkpoints. The companion architecture extends this toward parallel session observation. Fit scores are currently heuristic; held-out evaluations, pairwise comparisons and confidence intervals are the framework for measuring whether routing improves outcomes.
 
-I designed the product around the distinction between finding a useful resource, being authorized to use it and verifying what happened afterward. The deeper documents explain those contracts and the evaluation design. [Credits and references](docs/credits.md).
+The architecture distinguishes between finding a useful resource, being authorized to use it and verifying what happened afterward. The deeper documents explain those contracts and the evaluation design. [Credits and references](docs/credits.md).
