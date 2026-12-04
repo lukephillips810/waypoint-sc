@@ -6,23 +6,15 @@ Built by **Luke Phillips**. [Portfolio](https://lukekphillips.com) · [Architect
 
 ![Waypoint harness canvas with lifecycle stages and an attachment inspector](media/harness-canvas.webp)
 
-*Existing portfolio screenshot of the harness authoring interface. The canvas walkthrough visualizes a flow; it does not execute the agent. Draft entries are not evidence of evaluated or published packs.*
+*Harness authoring canvas: lifecycle stages, attachments and checkpoint configuration. The walkthrough is a visual preview.*
 
 ## The system
 
-The router is the decision engine, the companion is the experience, and the catalog is inventory. Mission Packs combine source-owned context, tools and evidence requirements, pinned to exact versions and delivered at the relevant lifecycle checkpoint.
+Waypoint separates capability discovery from execution authority. A router turns an observed gap into a constrained search, removes incompatible resources, ranks the remaining candidates and compiles a bounded intervention for the host. Mission Packs bind source-owned context, tools and evidence requirements to exact versions and lifecycle checkpoints. The companion provides the session experience; the catalog supplies the resources; a persisted trace explains the decision.
 
-```mermaid
-flowchart LR
-  H[Permitted host events] --> G[Gap hypothesis]
-  G --> R[Retrieve and filter candidates]
-  R --> A{Applicable and authorized?}
-  A -->|No| S[Abstain or request input]
-  A -->|Yes| B[Bounded versioned bundle]
-  B --> C[Host checkpoint]
-  C --> V[Evidence verification]
-  V --> T[Persisted route trace]
-```
+![Waypoint architecture: components, workflow and execution boundaries](media/architecture.png)
+
+[Explore the architecture and interface contracts →](docs/architecture.md)
 
 ## Engineering focus
 
@@ -36,9 +28,7 @@ flowchart LR
 
 ## Scope and evidence
 
-This repository publishes system documentation and one approved product screenshot. The implementation includes versioned Mission Packs, routing and trace infrastructure, lifecycle compilation and configured host checkpoints. The general parallel observer is a broader product direction; heuristic fit scores are not calibrated success probabilities. Platform-owned held-out evaluations, pairwise comparisons, Bradley-Terry ranking and Wilson intervals define the evaluation framework.
-
-The portfolio's 335-test figure is historical owner-reported evidence, not a suite rerun for this showcase. Local documentation records later work; this publication makes no fresh test-count, production deployment or measured routing-uplift claim. Application source, hosted configuration, private packs and session records remain private.
+The implementation includes versioned Mission Packs, routing and trace infrastructure, lifecycle compilation and configured host checkpoints. Broad parallel observation is the companion architecture. Fit scores are heuristic; platform-owned held-out evaluations, Bradley-Terry comparisons and Wilson intervals provide the framework for measuring value. The portfolio's historical 335-test figure was not rerun for this publication, and no new routing-uplift result is claimed.
 
 ## Ownership
 

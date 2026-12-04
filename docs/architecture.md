@@ -42,10 +42,38 @@ sequenceDiagram
 
 Private invariants belong to the owner. A public pack cannot invent missing organizational facts. Large source material stays behind locators instead of being inserted wholesale into every prompt.
 
-## Runtime boundaries
+## Worked route: a missing verification capability
+
+Suppose a host reaches a configured verification checkpoint but lacks a required domain-specific check. The adapter supplies bounded task context and the permitted event. A gap hypothesis identifies the missing verification method; hybrid retrieval finds candidate pack versions. Compatibility and refusal rules narrow that set before reranking. The selected bundle carries the source material, version pin and evidence obligation to the host as data.
+
+The host then decides whether the action is permitted in its environment. After use, the observed result is checked against the obligation and attached to the route trace. An interrupted request, changed configuration or missing authorization stops continuation. If no candidate fits, the route abstains. This is the core systems problem: preserving one chain of identity and authority across retrieval, delivery, action and evidence.
+
+| Decision | Inputs | Output retained for review |
+|---|---|---|
+| Gap hypothesis | Permitted checkpoint and bounded context | Supported gap or abstention |
+| Candidate filtering | Host/model compatibility and refusal rules | Eligible resource versions |
+| Selection | Retrieval signals, ranking and bundle budget | Chosen pins and selection rationale |
+| Delivery | Compiled lifecycle stage and envelope limits | Host-facing untrusted data |
+| Verification | Observed result and source-defined obligation | Trace of evidence, failure or unmet obligation |
+
+## Runtime boundaries and interruption
 
 The local adapter binds explicit tool checkpoints and exact pack versions. It validates returned envelopes, limits content, suppresses duplicate events and cancels late responses after interruption. Changed configuration pins invalidate continuation. The broader companion design expands observation while retaining supported checkpoints for delivery.
 
 Text-pack publication and automatic workflow execution have distinct eligibility paths. Execution eligibility must bind the exact pack, implementation, validator and evidence checker. A pack-authored capability reference is a proposal, not executable authority.
 
 Reviewed landmarks: `PRODUCT.md`, `harness-plans/IMPLEMENTATION-STATUS.md`, `apps/adapter/README.md`, `packages/companion/README.md`, and the Mission Pack publication-gate migration. Application paths are documented for explanation only; no implementation files are included.
+
+## Compact workflow reference
+
+```mermaid
+flowchart LR
+  H[Permitted host events] --> G[Gap hypothesis]
+  G --> R[Retrieve and filter candidates]
+  R --> A{Applicable and authorized?}
+  A -->|No| S[Abstain or request input]
+  A -->|Yes| B[Bounded versioned bundle]
+  B --> C[Host checkpoint]
+  C --> V[Evidence verification]
+  V --> T[Persisted route trace]
+```
