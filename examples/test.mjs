@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {activeHostScopeHash,parseActiveHostReceipt,parseActiveHostMetadata} from './receipts.ts';
+const scope={tenantId:'fixture-tenant',projectId:'fixture-project',sessionId:'fixture-session',taskRevision:'revision-1',repositoryRevision:'revision-1'};
+const receipt=()=>({schemaVersion:1,executionSource:'fixture-app-server',eventId:'a'.repeat(64),sourceSequence:1,observedAt:'2026-01-01T00:00:00.000Z',scopeHash:activeHostScopeHash(scope),executableSha256:'b'.repeat(64),instanceId:'fixture-instance',sessionId:scope.sessionId,turnId:'fixture-turn',kind:'tool_completed',status:'completed',itemId:'fixture-item',tool:'fixture-check'});
+test('valid synthetic metadata parses and retains scope',()=>assert.deepEqual(parseActiveHostMetadata({scope,receipt:receipt()})?.scope,scope));
+test('scope/revision changes invalidate metadata',()=>{assert.equal(parseActiveHostMetadata({scope:{...scope,taskRevision:'revision-2'},receipt:receipt()}),null);assert.notEqual(activeHostScopeHash(scope),activeHostScopeHash({...scope,projectId:'fixture-other'}));});
+test('rejects payload bodies, unexpected fields and incompatible statuses',()=>{for(const patch of [{arguments:'private prose'},{result:{}},{status:'passed'},{tool:undefined},{resourceId:'fixture-resource'}])assert.equal(parseActiveHostReceipt({...receipt(),...patch}),null);});
+test('rejects malformed timestamps, hashes, sequence and unbounded causality',()=>{for(const patch of [{observedAt:'invalid'},{observedAt:'2026-01-01'},{scopeHash:'no-hash'},{sourceSequence:-1},{causalIds:Array(17).fill('fixture')},{count:Infinity}])assert.equal(parseActiveHostReceipt({...receipt(),...patch}),null);});
+test('closed scope grammar rejects additional or prose values',()=>{assert.throws(()=>activeHostScopeHash({...scope,extra:'x'}));assert.throws(()=>activeHostScopeHash({...scope,tenantId:'invalid value with spaces'}));assert.equal(parseActiveHostMetadata({scope,receipt:receipt(),extra:true}),null);});

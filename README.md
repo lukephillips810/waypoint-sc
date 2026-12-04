@@ -26,6 +26,10 @@ Waypoint separates capability discovery from execution authority. A router turns
 
 **Stack:** TypeScript, Next.js, React Flow, Supabase/Postgres with row-level security, authenticated MCP and a local Codex adapter.
 
+## Code example
+
+[Host receipt parser](examples/README.md) demonstrates a closed event grammar, scope hashing and revision-bound metadata. The example includes synthetic tests and runs locally without credentials or external services. The full application remains private.
+
 ## Current scope
 
 Waypoint implements versioned Mission Packs, routing and trace infrastructure, lifecycle compilation and configured host checkpoints. The companion architecture extends this toward parallel session observation. Fit scores are currently heuristic; held-out evaluations, pairwise comparisons and confidence intervals are the framework for measuring whether routing improves outcomes.
