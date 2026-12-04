@@ -2,11 +2,13 @@
 
 Waypoint is a capability-routing layer for coding agents. It addresses a practical problem: a capable coding agent can still lack the right tool, private context or verification method at the moment it needs one. Waypoint identifies a supported capability gap and delivers a small, versioned intervention at the relevant point in the agent's workflow.
 
-[Portfolio](https://lukekphillips.com) · [Architecture](docs/architecture.md) · [Trust and evaluation](docs/engineering.md)
+[Product gallery](docs/gallery.md) · [Architecture](docs/architecture.md) · [Trust and evaluation](docs/engineering.md)
 
 ![Waypoint harness canvas with lifecycle stages and an attachment inspector](media/harness-canvas.webp)
 
 *Harness authoring canvas: lifecycle stages, attachments and checkpoint configuration. The walkthrough is a visual preview.*
+
+[View all screenshots and demos →](docs/gallery.md)
 
 ## The system
 
