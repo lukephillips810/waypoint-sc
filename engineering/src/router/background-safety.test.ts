@@ -1,0 +1,11 @@
+import {it,expect,vi} from 'vitest';
+import {route} from './index.js';
+import {localProviders,type Providers} from '@waypoint/providers';
+import {makeCandidate,makeQuery} from './testHelpers.js';
+import {satisfiesRangeStrict,satisfiesRange} from '@waypoint/shared';
+const candidates=(extra:Record<string,unknown>={})=>[makeCandidate({verified:true,...extra})];
+const providers:Providers={...localProviders(),rerank:{name:'fixed',rerank:async(_q,c)=>c.map(x=>({id:x.id,score:1}))}};
+it('quarantines overdue and malformed review dates from background only',async()=>{for(const date of ['2020-01-01T00:00:00Z','unknown']){const recall=async()=>candidates({next_review_at:date});expect((await route(makeQuery({explicit:false}),{recall,providers})).abstained).toBe(true);expect((await route(makeQuery({explicit:true}),{recall,providers})).abstained).toBe(false);}});
+it('cancels expired provider calls and never routes recall-order fallback in background',async()=>{let observed:AbortSignal|undefined;const p={...providers,rerank:{name:'slow',rerank:async(_q:unknown,_c:unknown,opts?:{signal?:AbortSignal})=>{observed=opts?.signal;return new Promise<never>(()=>{});}}};const response=await route(makeQuery({explicit:false}),{recall:async()=>candidates(),providers:p,config:{rerankTimeoutMs:5}});expect(observed?.aborted).toBe(true);expect(response.abstained).toBe(true);});
+it('rejects unsupported compatibility grammar for automatic execution without breaking explicit legacy preview',()=>{expect(satisfiesRangeStrict('1.2.3','unsupported range')).toBe(false);expect(satisfiesRange('1.2.3','unsupported range')).toBe(true);expect(satisfiesRangeStrict('1.2.3','^1.2')).toBe(true);});
+it('ignores NaN provider scores for automatic routing',async()=>{expect((await route(makeQuery({explicit:false}),{recall:async()=>candidates(),providers:{...providers,rerank:{name:'invalid',rerank:async(_q,c)=>c.map(x=>({id:x.id,score:NaN}))}}})).abstained).toBe(true);});

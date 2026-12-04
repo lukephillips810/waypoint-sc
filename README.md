@@ -28,9 +28,41 @@ Waypoint separates capability discovery from execution authority. A router turns
 
 **Stack:** TypeScript, Next.js, React Flow, Supabase/Postgres with row-level security, authenticated MCP and a local Codex adapter.
 
-## Code example
+## Explore the implementation
 
-[Host receipt parser](examples/README.md) demonstrates a closed event grammar, scope hashing and revision-bound metadata. The example includes synthetic tests and runs locally without credentials or external services. The full application remains private.
+[Runnable routing core and code map](engineering/README.md) · [Execution receipt example](examples/README.md)
+
+| Area | Entry point | Engineering significance |
+| --- | --- | --- |
+| Decision pipeline | [route](engineering/src/router/index.ts) | Dependency injection, asynchronous stages, timeout cancellation and structured decision records. |
+| Compatibility | [Hard filter](engineering/src/router/filter.ts) | Deterministic checks before a relevance score can affect selection. |
+| Scoring | [Calibration utilities](engineering/src/router/calibrate.ts) | Monotonic fitting and conservative handling of thin evidence. |
+| Bundle construction | [Assembly](engineering/src/router/assemble.ts) | Role constraints and a hard budget without silently truncating packages. |
+| Contracts | [Shared schemas](engineering/src/shared/index.ts) | Explicit types for signals, packages, proposals and response states. |
+
+```sh
+cd engineering
+npm install
+npm test
+npm run typecheck
+```
+
+## Why the routing layer exists
+
+A coding agent can have many tools and documents available while still missing the right context at a particular step. Waypoint separates the observation that something may be missing from the decision that a particular resource fits. It also separates a recommendation from permission to execute it.
+
+The routing core makes those distinctions concrete. It can skip retrieval when the observable gap is weak, recommend a capability when context alone cannot solve the problem, reject incompatible versions, and abstain when no bundle meets its constraints. Successful selection carries exact version references and a trace that explains what was considered and excluded.
+
+A host can supply its own storage and reranking provider through typed interfaces. The included local providers exercise the same orchestration without external services; they make the failure paths reproducible, rather than depending on a model outage to test them.
+
+![Waypoint capability listings](media/waypoint-02.webp)
+
+*Discovery exposes resources; routing applies task, compatibility and budget constraints.*
+
+![Waypoint workspace](media/waypoint-04.webp)
+
+*The workspace connects project context with harness authoring and resource selection.*
+
 
 ## Current scope
 
