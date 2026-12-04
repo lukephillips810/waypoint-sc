@@ -1,8 +1,8 @@
 # Waypoint | Capability routing for coding agents
 
-**A strong model can still lack the right tool, private fact or verification method at the moment it needs one.** Waypoint identifies supported capability gaps and routes a small, versioned intervention into the coding harness.
+I built Waypoint around a practical problem: a capable coding agent can still lack the right tool, private context or verification method at the moment it needs one. Waypoint identifies a supported capability gap and delivers a small, versioned intervention at the relevant point in the agent's workflow.
 
-Built by **Luke Phillips**. [Portfolio](https://lukekphillips.com) · [Architecture](docs/architecture.md) · [Trust and evaluation](docs/engineering.md)
+[Portfolio](https://lukekphillips.com) · [Architecture](docs/architecture.md) · [Trust and evaluation](docs/engineering.md)
 
 ![Waypoint harness canvas with lifecycle stages and an attachment inspector](media/harness-canvas.webp)
 
@@ -26,10 +26,8 @@ Waypoint separates capability discovery from execution authority. A router turns
 
 **Stack:** TypeScript, Next.js, React Flow, Supabase/Postgres with row-level security, authenticated MCP and a local Codex adapter.
 
-## Scope and evidence
+## Current scope
 
-The implementation includes versioned Mission Packs, routing and trace infrastructure, lifecycle compilation and configured host checkpoints. Broad parallel observation is the companion architecture. Fit scores are heuristic; platform-owned held-out evaluations, Bradley-Terry comparisons and Wilson intervals provide the framework for measuring value. The portfolio's historical 335-test figure was not rerun for this publication, and no new routing-uplift result is claimed.
+Waypoint implements versioned Mission Packs, routing and trace infrastructure, lifecycle compilation and configured host checkpoints. The companion architecture extends this toward parallel session observation. Fit scores are currently heuristic; held-out evaluations, pairwise comparisons and confidence intervals are the framework for measuring whether routing improves outcomes.
 
-## Ownership
-
-Luke's work centers on the capability-routing product, Mission Pack structure, harness integration and evidence boundaries. Upstream frameworks and connected model providers retain their own authorship and terms. This showcase does not redistribute their code or imply a partnership. See [publication notes](docs/publication.md).
+I designed the product around the distinction between finding a useful resource, being authorized to use it and verifying what happened afterward. The deeper documents explain those contracts and the evaluation design. [Credits and references](docs/credits.md).

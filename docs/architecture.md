@@ -62,7 +62,6 @@ The local adapter binds explicit tool checkpoints and exact pack versions. It va
 
 Text-pack publication and automatic workflow execution have distinct eligibility paths. Execution eligibility must bind the exact pack, implementation, validator and evidence checker. A pack-authored capability reference is a proposal, not executable authority.
 
-Reviewed landmarks: `PRODUCT.md`, `harness-plans/IMPLEMENTATION-STATUS.md`, `apps/adapter/README.md`, `packages/companion/README.md`, and the Mission Pack publication-gate migration. Application paths are documented for explanation only; no implementation files are included.
 
 ## Compact workflow reference
 

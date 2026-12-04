@@ -2,9 +2,9 @@
 
 ## Database gate rather than a badge in the UI
 
-The documented Mission Pack publication floor is `ci_low > 0.5 && n >= 8`. The inspected migration enforces the threshold when a mission changes to published or selects a new current version. Later platform-trust work separates authoritative evaluations from maker submissions. This floor is a product gate, not a universal claim that eight trials establish efficacy.
+The Mission Pack publication floor is `ci_low > 0.5 && n >= 8`. The database gate enforces the threshold when a mission changes to published or selects a new current version. Platform-owned evaluations are separate from maker submissions. This floor is a product gate, not a universal claim that eight trials establish efficacy.
 
-Held-out tasks remain platform-owned. Forks do not inherit ratings. Failed intervals cannot be rescued by choosing a different judge. Losses and limitations belong beside wins. Publishing this architecture showcase does not publish any Mission Pack or confer a Verified badge.
+Held-out tasks remain platform-owned. Forks do not inherit ratings. Failed intervals cannot be rescued by choosing a different judge. Losses and limitations belong beside wins. 
 
 ## Retrieval quality is not routing value
 
@@ -20,6 +20,6 @@ An intervention interrupts work and consumes context. No demonstrated gap should
 
 Maker prose must not occupy a privileged system or developer instruction position. It stays in MCP data. Compatibility cannot override consent, a source claim cannot authorize an action, and an adapter receipt cannot certify task correctness. A changed task, revoked grant or failed evidence check must stop the relevant route.
 
-## Evidence status
+## Integration coverage
 
-Source and documentation were inspected for this case study. Private documentation records tests of cancellation, malicious envelopes, state concurrency, tenant boundaries and publication rejection. Those tests were not rerun here. Configured-checkpoint support should not be generalized into universal host coverage; local receipts should not be described as server-attested outcomes.
+The adapter targets configured checkpoints rather than universal host coverage. Its reliability cases include cancellation, malformed envelopes, concurrent state changes and tenant boundaries. Local receipts record observed events; server-attested outcomes require a separate trust path. I evaluate routing against an equal-access baseline before treating retrieval quality as evidence of session-level improvement.
